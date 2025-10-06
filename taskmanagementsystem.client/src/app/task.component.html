@@ -1,0 +1,66 @@
+<h1>Task Management</h1>
+
+<div *ngIf="!editingTask" class="add-task-form">
+  <h2>Add a new Task</h2>
+  <form (ngSubmit)="addTask()">
+    <input
+      [(ngModel)]="newTask.title"
+      name="title"
+      placeholder="Task title"
+      required
+    />
+    <input
+      [(ngModel)]="newTask.description"
+      name="description"
+      placeholder="Task description"
+    />
+    <select [(ngModel)]="newTask.status" name="status">
+      <option [ngValue]="0">Pending</option>
+      <option [ngValue]="1">In Progress</option>
+      <option [ngValue]="2">Completed</option>
+    </select>
+
+    <button type="submit">Add Task</button>
+  </form>
+</div>
+
+<div *ngIf="editingTask" class="edit-task-form">
+  <h2>Edit Task</h2>
+  <form (ngSubmit)="updateTask()">
+    <input [(ngModel)]="editingTask.title" name="title" required />
+    <input [(ngModel)]="editingTask.description" name="description" />
+    <select [(ngModel)]="editingTask.status" name="status">
+      <option [ngValue]="0">Pending</option>
+      <option [ngValue]="1">In Progress</option>
+      <option [ngValue]="2">Completed</option>
+    </select>
+    <button type="submit">Save</button>
+    <button type="button" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+
+<h2>Task List</h2>
+
+<p *ngIf="!tasks || tasks.length === 0"><em>No tasks found. Add one above!</em></p>
+
+<table *ngIf="tasks && tasks.length > 0">
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let task of tasks">
+      <td>{{ task.status == 0 ? 'Pending' : task.status == 1 ? 'In Progress' : 'Completed' }}</td>
+      <td>{{ task.title }}</td>
+      <td>{{ task.description }}</td>
+      <td>
+        <button (click)="editTask(task)">Edit</button>
+        <button (click)="deleteTask(task.id)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
