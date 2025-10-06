@@ -8,11 +8,13 @@
       name="title"
       placeholder="Task title"
       required
+      pattern="[a-zA-Z0-9 ]*"
     />
     <input
       [(ngModel)]="newTask.description"
       name="description"
       placeholder="Task description"
+      pattern="[a-zA-Z0-9 ]*"
     />
     <select [(ngModel)]="newTask.status" name="status">
       <option [ngValue]="0">Pending</option>
@@ -27,8 +29,8 @@
 <div *ngIf="editingTask" class="edit-task-form">
   <h2>Edit Task</h2>
   <form (ngSubmit)="updateTask()">
-    <input [(ngModel)]="editingTask.title" name="title" required />
-    <input [(ngModel)]="editingTask.description" name="description" />
+    <input [(ngModel)]="editingTask.title" name="title" required pattern="[a-zA-Z0-9 ]*" />
+    <input [(ngModel)]="editingTask.description" name="description" pattern="[a-zA-Z0-9 ]*" />
     <select [(ngModel)]="editingTask.status" name="status">
       <option [ngValue]="0">Pending</option>
       <option [ngValue]="1">In Progress</option>
